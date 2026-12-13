@@ -9,18 +9,32 @@ cd /d "%~dp0"
 if exist ".venv\Scripts\pythonw.exe" goto launch
 
 rem ---- Find a Python interpreter ----
+rem Order: Python launcher, Anaconda, Miniconda, python on PATH.
 set "PY="
-where py > nul 2>&1 && set "PY=py -3"
-if not defined PY where python > nul 2>&1 && set "PY=python"
-if not defined PY if exist "%USERPROFILE%\anaconda3\python.exe" set "PY="%USERPROFILE%\anaconda3\python.exe""
-if not defined PY if exist "%USERPROFILE%\miniconda3\python.exe" set "PY="%USERPROFILE%\miniconda3\python.exe""
-if not defined PY (
-    echo Python was not found. Install it from https://www.python.org/downloads/
-    echo and check "Add python.exe to PATH" during installation.
-    pause
-    exit /b 1
+where py > nul 2>&1
+if not errorlevel 1 (
+    set "PY=py -3"
+    goto found
 )
+if exist "%USERPROFILE%\anaconda3\python.exe" (
+    set "PY="%USERPROFILE%\anaconda3\python.exe""
+    goto found
+)
+if exist "%USERPROFILE%\miniconda3\python.exe" (
+    set "PY="%USERPROFILE%\miniconda3\python.exe""
+    goto found
+)
+python --version > nul 2>&1
+if not errorlevel 1 (
+    set "PY=python"
+    goto found
+)
+echo Python was not found. Install it from https://www.python.org/downloads/
+echo and check "Add python.exe to PATH" during installation.
+pause
+exit /b 1
 
+:found
 echo First run: setting up the environment. This takes a few minutes...
 %PY% -m venv .venv || goto fail
 ".venv\Scripts\python.exe" -m pip install --upgrade pip || goto fail
