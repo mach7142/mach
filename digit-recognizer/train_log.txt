@@ -1,0 +1,6 @@
+Epoch 11/15  loss=0.0945  test_acc=99.23%  (4.8s)
+Epoch 12/15  loss=0.0869  test_acc=99.03%  (4.6s)
+Epoch 13/15  loss=0.0787  test_acc=99.11%  (4.7s)
+Epoch 14/15  loss=0.0772  test_acc=99.13%  (4.7s)
+Epoch 15/15  loss=0.0759  test_acc=99.14%  (5.1s)
+Saved model.pt and weights.json
