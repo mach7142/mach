@@ -13,7 +13,7 @@ Draw a digit from 0 to 9 and a small convolutional neural network recognizes it.
 | File | Purpose |
 |---|---|
 | `common.py` | MNIST download/loading, the `DigitCNN` model, image preprocessing |
-| `train.py` | Trains the model, saves `model.pt` and `weights.json` |
+| `train.py` | Trains the model, saves `model.pt` |
 | `predict.py` | Recognizes digits in image files |
 | `make_samples.py` | Creates test images in `samples/` |
 | `draw_app.py` | Desktop drawing app (tkinter) |
