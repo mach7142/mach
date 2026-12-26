@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Created: 2026-12-26 15:32 KST -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>할 일 관리</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>할 일 관리</h1>
+
+    <!-- app.js updates both of these. -->
+    <p id="progress-text"></p>
+    <progress id="progress-bar" max="100" value="0" aria-labelledby="progress-text"></progress>
+
+    <!-- app.js shows storage problems here. -->
+    <p id="storage-message" role="alert" hidden></p>
+
+    <form id="add-form">
+      <select id="category-select" aria-label="카테고리">
+        <option value="work" selected>업무</option>
+        <option value="personal">개인</option>
+        <option value="study">공부</option>
+      </select>
+      <input id="text-input" type="text" maxlength="100" autocomplete="off"
+             placeholder="할 일을 입력하세요" aria-label="할 일">
+      <button type="submit">추가</button>
+    </form>
+
+    <!-- app.js fills this list. -->
+    <ul id="todo-list"></ul>
+    <p id="empty-message">할 일을 추가해 보세요</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
